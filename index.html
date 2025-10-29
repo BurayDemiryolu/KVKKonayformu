@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Verilerin Korunması Sözleşmesi Onay Formu</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* small local rule for invalid input visual */
+        .input-invalid{ border: 1px solid #c00 !important; }
+        .field-error{ color: #c00; font-size: 0.9em; margin-top: 4px; display: none; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KİŞİSEL VERİLERİN KORUNMASI SÖZLEŞMESİ</h1>
+            <p class="onay-formatu">Onay formu</p>
+        </header>
+
+        <section class="taraflar">
+            <h2>TARAFLAR</h2>
+            <div class="taraf-bilgi">
+                <h3>İŞVEREN</h3>
+                <p><strong>Ünvan:</strong> BURAY DEMİRYOLU İNŞAAT A.Ş.</p>
+                <p><strong>Adresi:</strong> Ahlatlıbel Mah. 1902. Sok. NO: 43 ÇANKAYA / ANKARA</p>
+            </div>
+            <div class="taraf-bilgi isci-bilgi">
+                <h3>İŞÇİ (Doldurulması Gereken Bilgiler)</h3>
+                <form id="isci-form">
+                    <label for="tarih">Sözleşme Tarihi:</label>
+                    <input type="date" id="tarih" name="tarih" required>
+
+                    <label for="adSoyad">Adı Soyadı:</label>
+                    <input type="text" id="adSoyad" name="adSoyad" required>
+                    
+                    <label for="tcKimlik">T.C. Kimlik No:</label>
+                    <input type="text" id="tcKimlik" name="tcKimlik" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required title="Sadece 11 haneli rakam giriniz">
+                    <div id="tcError" class="field-error" aria-live="polite"></div>
+                    
+                    <label for="adres">Adresi:</label>
+                    <input type="text" id="adres" name="adres" required>
+                </form>
+                <p class="isci-anma">(Bundan böyle “İŞÇİ” olarak anılacaktır.)</p>
+            </div>
+        </section>
+
+        <section class="sozlesme-konusu">
+            <h2>SÖZLEŞMENİN KONUSU</h2>
+            <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) gereğince kişisel verilerin otomatik veya otomatik olmayan yollarla kaydedilmesi, işlenmesi, tasniflenmesi, açıklanması, aktarılması, anonim hâle getirilmesi ve devredilmesine ilişkin usul ve esasları düzenler.</p>
+        </section>
+
+        <section class="maddeler" id="maddeler-section">
+            <h2>MADDELER</h2>
+
+            <!-- Madde 1 -->
+            <div class="madde" data-madde="1">
+                <h3>Madde 1</h3>
+                <p><span id="madde1-tarih"></span> tarihinde İŞVEREN’in BURAY DEMİRYOLU İNŞAAT A.Ş. işyerinde çalışmaya başlayan İŞÇİ; SGK, Maliye ve diğer kamu kurum/kuruluşlarınca talep edilen belgelerde yer alan bilgilerin doldurulması amacıyla kimlik kartında yer alan verilerini kendi özgür iradesi ve açık rızasıyla İŞVEREN’e vermiştir.</p>
+                <button class="onay-btn" data-madde="1">ONAYLIYORUM</button>
+            </div>
+
+            <script>
+            (function(){
+                function todayFormatted(){
+                    const t = new Date();
+                    const dd = String(t.getDate()).padStart(2,'0');
+                    const mm = String(t.getMonth() + 1).padStart(2,'0');
+                    const yyyy = t.getFullYear();
+                    return dd + '/' + mm + '/' + yyyy;
+                }
+                const d = todayFormatted();
+                const el1 = document.getElementById('madde1-tarih');
+                if(el1) el1.textContent = d;
+                const el11 = document.getElementById('madde11-tarih');
+                if(el11) el11.textContent = d;
+            })();
+            </script>
+
+            <!-- Madde 2 -->
+            <div class="madde" data-madde="2">
+                <h3>Madde 2</h3>
+                <p>İŞÇİ aşağıdaki kişisel verilerini kanuni amaçlar doğrultusunda kendi özgür iradesi ve açık rızasıyla İŞVEREN’e vermiştir:</p>
+                <ul>
+                    <li>Özgeçmiş (CV)</li>
+                    <li>T.C. kimlik numarası</li>
+                    <li>Cep telefonu numarası</li>
+                    <li>E-posta adresi</li>
+                    <li>Adres bilgileri</li>
+                    <li>Aile bilgileri</li>
+                    <li>Eğitim durumu</li>
+                    <li>Sabıka kaydı</li>
+                    <li>Banka hesap numaraları</li>
+                    <li>Sosyal güvenlik bilgileri</li>
+                    <li>Ehliyet bilgileri</li>
+                    <li>Fotoğraf</li>
+                    <li>Engellilik/rapor/icra/nafaka vb. durumlar</li>
+                    <li>COVID-19 verileri</li>
+                    <li>PCR test sonuçları</li>
+                </ul>
+                <button class="onay-btn" data-madde="2">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 3 -->
+            <div class="madde" data-madde="3">
+                <h3>Madde 3</h3>
+                <p>İŞÇİ, işin gerekleri kapsamında kamu kurum ve kuruluşlarınca şimdi veya ileride talep edilebilecek diğer özel bilgileri de kendi özgür iradesi ve açık rızasıyla İŞVEREN’e sağlayacaktır. Verilerin doğruluğu ve güncelliğinden İŞÇİ sorumludur.</p>
+                <button class="onay-btn" data-madde="3">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 4 -->
+            <div class="madde" data-madde="4">
+                <h3>Madde 4</h3>
+                <p>İŞÇİ, kişisel verilerinde sonradan meydana gelecek değişiklikleri kendi özgür iradesi ve açık rızasıyla İŞVEREN’e bildirecektir. Verilerin doğruluğu ve güncelliğinden İŞÇİ sorumludur.</p>
+                <button class="onay-btn" data-madde="4">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 5 -->
+            <div class="madde" data-madde="5">
+                <h3>Madde 5</h3>
+                <p>İŞVEREN, İŞÇİ’ye ait özel nitelikli kişisel verileri (ırk, etnik köken, siyasi düşünce, felsefi inanç, din/mezhep veya diğer inançlar, kılık-kıyafet, dernek/vakıf/sendika üyeliği, sağlık, cinsel hayat, sabıka kaydı, güvenlik tedbirleri, biyometrik ve genetik veriler vb.) üçüncü kişilerle paylaşmayacaktır. Bu veriler ancak İŞÇİ’nin açık rızası alınmak suretiyle, otomatik veya otomatik olmayan yollarla işlenebilir.</p>
+                <button class="onay-btn" data-madde="5">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 6 -->
+            <div class="madde" data-madde="6">
+                <h3>Madde 6</h3>
+                <p>İŞVEREN, işbu sözleşmede sayılan kişisel verileri yalnızca aşağıdaki kişi ve kurumlarla paylaşabilir/işleyebilir:</p>
+                <ul>
+                    <li>Veri Sorumlusu</li>
+                    <li>SGK yetkilileri</li>
+                    <li>Maliye yetkilileri</li>
+                    <li>T.C. Aile, Çalışma ve Sosyal Hizmetler Bakanlığı yetkilileri</li>
+                    <li>T.C. Hazine ve Maliye Bakanlığı yetkilileri</li>
+                    <li>TÜİK yetkilileri</li>
+                    <li>Kamu kurum ve kuruluşları yetkilileri</li>
+                    <li>Teknokent firması yetkilileri</li>
+                    <li>BES (Bireysel Emeklilik) firmaları</li>
+                    <li>İŞVEREN’in insan kaynakları yetkilileri</li>
+                    <li>İŞVEREN’in muhasebe işlerine bakan meslek mensupları</li>
+                </ul>
+                <p>Bunların dışındaki üçüncü kişilere verilmeyecek ve işlenmeyecektir.</p>
+                <button class="onay-btn" data-madde="6">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 7 -->
+            <div class="madde" data-madde="7">
+                <h3>Madde 7</h3>
+                <p>İŞVEREN; İŞÇİ’ye ait verileri şu ortamlarda bulundurabilir, depolayabilir ve işleyebilir:</p>
+                <ul>
+                    <li>Kağıt ortamı</li>
+                    <li>Elektronik ortam</li>
+                    <li>Elektronik araçlar (hard disk, flash bellek, CD, DVD vb.)</li>
+                    <li>Sanal ortamlar (internet, bulut sistemleri)</li>
+                </ul>
+                <button class="onay-btn" data-madde="7">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 8 -->
+            <div class="madde" data-madde="8">
+                <h3>Madde 8</h3>
+                <p>İŞVEREN; İŞÇİ’ye ait verilerin güvenli ortamlarda saklanması için idari, teknik ve hukuki önlemleri alacaktır. Verilerin üçüncü kişilerce ele geçirilmesinden de sorumludur. İŞÇİ’ye ait kişisel veriler hukuka uygun ve meşru amaçlar doğrultusunda işlenecek; İŞÇİ’nin aleyhine haksızlığa yol açacak şekilde kullanılmayacaktır.</p>
+                <button class="onay-btn" data-madde="8">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 9 -->
+            <div class="madde" data-madde="9">
+                <h3>Madde 9</h3>
+                <p>İŞÇİ’ye ait tüm veriler, ilgili mevzuatta öngörülen saklama süreleri dolduktan sonra İŞVEREN tarafından kağıt, elektronik ve sanal ortamlardan geri döndürülemeyecek şekilde silinecek/yok edilecektir.</p>
+                <button class="onay-btn" data-madde="9">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 10 -->
+            <div class="madde" data-madde="10">
+                <h3>Madde 10</h3>
+                <p>İŞÇİ, işbu sözleşmede yazılı tüm maddelerin okunduğunu, anlaşıldığını ve kendisine bilgilendirme yapıldığını kabul eder. Kişisel verilerinin otomatik/otomatik olmayan yollarla kaydedilmesine, işlenmesine, tasniflenmesine, açıklanmasına, aktarılmasına, anonimleştirilmesine ve devredilmesine özgür iradesiyle ve açık rızasıyla onay verir.</p>
+                <button class="onay-btn" data-madde="10">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 11 -->
+            <div class="madde" data-madde="11">
+                <h3>Madde 11</h3>
+                <p>İşbu sözleşme <span id="madde11-tarih">…../…../……</span> tarihinde imza altına alınmış olup 11 (on bir) maddeden oluşmaktadır.</p>
+                <p class="imza-metni">“İşbu sözleşmede geçen kişisel verilerimi, işlenmek üzere kendi özgür irademle ve açık rızamla verdiğimi kabul ederim.”</p>
+                <button class="onay-btn" data-madde="11">ONAYLIYORUM</button>
+            </div>
+            <script>
+                (function(){
+                    function todayFormatted(){
+                        const t = new Date();
+                        const dd = String(t.getDate()).padStart(2,'0');
+                        const mm = String(t.getMonth() + 1).padStart(2,'0');
+                        const yyyy = t.getFullYear();
+                        return dd + '/' + mm + '/' + yyyy;
+                    }
+                    const d = todayFormatted();
+                    const el11 = document.getElementById('madde11-tarih');
+                    if(el11) el11.textContent = d;
+                })();
+            </script>
+        </section>
+
+        <section class="imza-alani">
+            <div class="imza-satiri">
+                <div class="imza-kutusu">
+                    <p><strong>İŞVEREN – Tarafından İmzalanmıştır</strong></p>
+                    <div class="imza-yeri">BURAY DEMİRYOLU İNŞAAT A.Ş.</div>
+                </div>
+                <div class="imza-kutusu">
+                    <p><strong>İŞÇİ – İmza (Okudum, anladım. Onaylıyorum)</strong></p>
+                    <div class="imza-yeri" id="isci-imza-yeri"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="pdf-indir-btn" disabled>Onaylı Sözleşmeyi PDF Olarak İndir</button>
+            <p id="hata-mesaji" class="hata-mesaji" style="display: none;">Lütfen tüm alanları doldurun ve tüm maddeleri onaylayın.</p>
+        </section>
+
+    </div>
+    <script>
+        (function(){
+            const tc = document.getElementById('tcKimlik');
+            const form = document.getElementById('isci-form');
+            if(!tc) return;
+
+            // Attributes for better UX on mobile and built-in validation hints
+            tc.setAttribute('inputmode','numeric');
+            tc.setAttribute('pattern','[0-9]{11}');
+            tc.setAttribute('title','Lütfen sadece 11 haneli T.C. kimlik numarası giriniz.');
+
+            // T.C. validation function (follows provided algorithm)
+            function validateTC(value){
+                if(!/^\d{11}$/.test(value)) return false;
+                const d = value.split('').map(Number);
+                if(d[0] === 0) return false;
+                if(new Set(d).size === 1) return false;
+                const odd = [0,2,4,6,8].reduce((s,i)=>s + d[i], 0);
+                const even = [1,3,5,7].reduce((s,i)=>s + d[i], 0);
+                const d10 = (((odd * 7) - even) % 10 + 10) % 10; // safe mod
+                const d11 = d.slice(0,10).reduce((s, x) => s + x, 0) % 10;
+                return d[9] === d10 && d[10] === d11;
+            }
+
+            const tcError = document.getElementById('tcError');
+
+            function showError(msg){
+                if(tcError){ tcError.textContent = msg; tcError.style.display = 'block'; }
+                if(tc){ tc.classList.add('input-invalid'); }
+            }
+
+            function hideError(){
+                if(tcError){ tcError.textContent = ''; tcError.style.display = 'none'; }
+                if(tc){ tc.classList.remove('input-invalid'); }
+            }
+
+            // Strip non-digits as the user types and limit to 11 characters
+            tc.addEventListener('input', function(){
+                const cleaned = this.value.replace(/\D/g,'').slice(0,11);
+                if(this.value !== cleaned) this.value = cleaned;
+                // If user completed 11 digits, validate and show/hide inline error accordingly
+                if(this.value.length === 11){
+                    if(!validateTC(this.value)){
+                        showError('Geçersiz T.C. kimlik numarası.');
+                    } else {
+                        hideError();
+                    }
+                } else {
+                    // while typing, clear inline errors
+                    hideError();
+                }
+            });
+
+            // On form submit, enforce exactly 11 valid digits per algorithm
+            if(form){
+                form.addEventListener('submit', function(e){
+                    const value = tc.value.replace(/\D/g,'');
+                    if(!/^\d{11}$/.test(value)){
+                        showError('T.C. kimlik numarası 11 haneli olmalıdır.');
+                        tc.focus();
+                        e.preventDefault();
+                        return;
+                    }
+                    if(!validateTC(value)){
+                        showError('Geçersiz T.C. kimlik numarası.');
+                        tc.focus();
+                        e.preventDefault();
+                        return;
+                    }
+                    hideError();
+                });
+            }
+        })();
+    </script>
+    <script src="animations.js"></script>
+</body>
+</html>
